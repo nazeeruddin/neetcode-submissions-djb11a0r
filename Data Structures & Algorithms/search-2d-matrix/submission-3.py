@@ -1,0 +1,20 @@
+class Solution:
+    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
+        for row in matrix:
+            if row[-1] >= target:
+                def search( nums: List[int], target: int) -> int:
+                    l=0
+                    r=len(nums)-1
+                    while l<=r:
+                        mid = (l+r)//2
+                        if target == nums[mid]:
+                            return mid
+                        elif target > nums[mid]:
+                            l = mid+1
+                        elif target < nums[mid]:
+                            r = mid -1
+                    return -1
+                return search(row,target) != -1
+        return False
+            
+        
